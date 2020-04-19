@@ -57,3 +57,12 @@ After this you can use docker commands to tag and push to docker registry - if r
 _Assuming you have docker engine installed_
 
 4) This project is using Zuul API Gateway and Eureka discovery service. These can be changed easily if using any other API Gateway or discovery service 
+
+
+[LogPost Overview](https://github.com/dhapola/LogPost/wiki/LogPost-Overview)
+
+[LogPost Service Setup](https://github.com/dhapola/LogPost/wiki/LogPost-Service-Setup)
+
+[Android Client Setup](https://github.com/dhapola/LogPost/wiki/Android-Client-Setup)
+
+[WebClient Setup](https://github.com/dhapola/LogPost/wiki/WebClient-Setup)
