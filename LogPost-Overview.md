@@ -1,12 +1,12 @@
-We have a pretty solid toolset with LogStash, ElasticSearch and Kibana that are used for consolidating logs from multiple sources, indexing them and providing visualizations that help in resolving problems in distributed applications. However, collecting and consolidating log information from mobile applications and front-end JavaScript heavy applications is challenging. 
+We have a pretty solid toolset with ELK Stack (LogStash, ElasticSearch and Kibana) that are used for consolidating logs from multiple sources, indexing, analyzing them and providing visualizations that help in resolving problems in distributed applications. However, collecting and consolidating log information from mobile applications and front-end JavaScript heavy applications remains a challenge. LogPost provides a mechanism to extend ELK stack capabilities for user facing applications. 
 
 LogPost provides a framework to collect and consolidate log messages from different client apps. LogPost leverages ELK stack to index, store, search and visualize these logs to aid in getting insights into application execution flow via log messages posted by apps.
 
 LogPost consists of following components:
-* LogPost Service – a microservice implemented using Java Springboot framework. This can be hosted as a docker image using provided dockerfile or otherwise – this is published
-* Class library for Android native apps using Java – this is published
+* LogPost Service – a microservice implemented using Java Springboot framework. This can be hosted as a docker image using provided dockerfile or otherwise
+* Class library for Android native apps using Java
 * Class library for iOS using Swift – this is under development
-* JavaScript file 
+* JavaScript library for web front-end apps
 
  
 **LogPost Architecture**
