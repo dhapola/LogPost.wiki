@@ -39,3 +39,12 @@ warning logs - Logger.w(TAG, "<<message>>")
 error logs - Logger.e(TAG, "<<message>>")
 exception logs - Logger.e(TAG, "<<message>>", <<exception reference>>)
 ```
+
+
+[LogPost Overview](https://github.com/dhapola/LogPost/wiki/LogPost-Overview)
+
+[LogPost Service Setup](https://github.com/dhapola/LogPost/wiki/LogPost-Service-Setup)
+
+[Android Client Setup](https://github.com/dhapola/LogPost/wiki/Android-Client-Setup)
+
+[WebClient Setup](https://github.com/dhapola/LogPost/wiki/WebClient-Setup)
