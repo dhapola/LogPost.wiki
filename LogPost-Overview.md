@@ -21,3 +21,13 @@ LogPost Android framework uses android native Log class to post messages on Logc
 
 JavaScript library uses base XMLHttpRequest (aka XHR) to make AJAX REST POST calls to log messages to logpost service
 Important Note - Most modern browsers and web servers prevent cross-orgin requests (CORS). Cross origin calls would need to be enabled at logpost service, API gateway and discovery service levels depending on how you host this service.
+
+
+[LogPost Overview](https://github.com/dhapola/LogPost/wiki/LogPost-Overview)
+
+[LogPost Service Setup](https://github.com/dhapola/LogPost/wiki/LogPost-Service-Setup)
+
+[Android Client Setup](https://github.com/dhapola/LogPost/wiki/Android-Client-Setup)
+
+[WebClient Setup](https://github.com/dhapola/LogPost/wiki/WebClient-Setup)
+
