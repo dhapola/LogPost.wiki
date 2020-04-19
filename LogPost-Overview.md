@@ -6,13 +6,17 @@ LogPost consists of following components:
 * LogPost Service – a microservice implemented using Java Springboot framework. This can be hosted as a docker image using provided dockerfile or otherwise – this is published
 * Class library for Android native apps using Java – this is published
 * Class library for iOS using Swift – this is under development
-* JavaScript file – this is under development
+* JavaScript file 
 
  
-Architecture of LogPost
+**LogPost Architecture**
 ![LogPost Architecture](https://github.com/dhapola/LogPost/blob/master/images/logpost_arch.png)
 
-
+**LogPost Android Framework**
 LogPost Android framework uses android native Log class to post messages on Logcat and also sends these messages to LogPost services using message queue implemented using Looper, Handler classes in a separate worker thread without blocking UI Thread. 
 
 ![LogPost Android Looper Message Queue](https://github.com/dhapola/LogPost/blob/master/images/logpost_android_looper.png)
+
+**JavaScript Library**
+JavaScript library uses base XMLHttpRequest (aka XHR) to make AJAX REST POST calls to log messages to logpost service
+Important Note - Most modern browsers and web servers prevent cross-orgin requests (CORS). Cross origin calls would need to be enabled at logpost service, API gateway and discovery service levels depending on how you host this service.
