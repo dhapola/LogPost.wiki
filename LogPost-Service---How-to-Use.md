@@ -1,0 +1,57 @@
+Here are instructions to setup LogPost Service
+
+1) Make changes in application.properties file as per your environment 
+
+***
+
+`spring.application.name=logpost-ws
+spring.devtools.restart.enabled=true
+
+#enable security as needed
+security.basic.enabled=false
+
+
+#Log file name
+logging.file.name=logpost-ws.log
+
+#Change port to any available port. If using discovery service and API gateway, leave this to 0
+server.port=0
+
+#Change discovery service URL as per your environment
+eureka.client.service-url.defaultZone=http://xxx.xxx.xxx.xxx:45601/eureka/
+
+#maintain below configuration -only if using zipkin
+spring.zipkin.base-url=http://xxx.xxx.xxx.xxx:9411
+spring.zipkin.sender.type=web
+spring.sleuth.sampler.probability=1
+#--- end zipkin ---
+`
+
+
+2) Assuming you have LogStash installed and running, configure logstash to pick log output from logpost service. Add below configuration in input and output blocks of logstash.conf file
+
+ `input{
+	file{
+	type=>"logpost-ws-log"
+	path=>"<full path>/logpost-ws.log"
+	}
+}
+
+output{
+	if [type] == "logpost-ws-log"{
+	elasticsearch{
+		hosts => ["xxx.xxx.xxx.xxx:9200"]
+		index => "logpost-ws-log-%{+YYYY.MM.dd}"
+	}
+	}
+}`
+
+
+3) If you wish to host service as a docker container, configure port# in dockerfile as needed. Build using maven and run below command to create image:
+
+`docker build --rm -f "Dockerfile" -t logpost:latest "."`
+
+After this you can use docker commands to tag and push to docker registry - if required OR run using docker run command.
+_Assuming you have docker engine installed_
+
+4) This project is using Zuul API Gateway and Eureka discovery service. These can be changed easily if using any other API Gateway or discovery service 
