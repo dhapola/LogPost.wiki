@@ -2,9 +2,9 @@ Here are instructions to setup LogPost Service
 
 1) Make changes in application.properties file as per your environment 
 
-***
+```xml
 
-`spring.application.name=logpost-ws
+spring.application.name=logpost-ws
 spring.devtools.restart.enabled=true
 
 #enable security as needed
@@ -25,15 +25,16 @@ spring.zipkin.base-url=http://xxx.xxx.xxx.xxx:9411
 spring.zipkin.sender.type=web
 spring.sleuth.sampler.probability=1
 #--- end zipkin ---
-`
+```
 
 
 2) Assuming you have LogStash installed and running, configure logstash to pick log output from logpost service. Add below configuration in input and output blocks of logstash.conf file
 
- `input{
+```xml
+input{
 	file{
 	type=>"logpost-ws-log"
-	path=>"<full path>/logpost-ws.log"
+	path=>"<complete-path>/logpost-ws.log"
 	}
 }
 
@@ -44,13 +45,14 @@ output{
 		index => "logpost-ws-log-%{+YYYY.MM.dd}"
 	}
 	}
-}`
-
+}
+```
 
 3) If you wish to host service as a docker container, configure port# in dockerfile as needed. Build using maven and run below command to create image:
 
-`docker build --rm -f "Dockerfile" -t logpost:latest "."`
-
+```xml
+docker build --rm -f "Dockerfile" -t logpost:latest "."`
+```
 After this you can use docker commands to tag and push to docker registry - if required OR run using docker run command.
 _Assuming you have docker engine installed_
 
