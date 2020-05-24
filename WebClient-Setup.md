@@ -1,4 +1,4 @@
-Here is setup guide for Web client using JavaScript
+Here is setup guide for Web client using JavaScript:
 
 1) Checkout logpost.js file
 2) Edit logpost.js to change logpost service url
