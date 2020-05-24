@@ -1,4 +1,4 @@
-Welcome to the LogPost wiki!
+Welcome to the LogPost wiki pages!
 
 
 [LogPost Overview](https://github.com/dhapola/LogPost/wiki/LogPost-Overview)
