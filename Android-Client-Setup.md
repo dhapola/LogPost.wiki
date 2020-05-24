@@ -1,4 +1,4 @@
-Here is setup guide for Android app
+Here is setup guide for Android apps:
 
 1) Include all files under java.com.logpost.android folder into your Android Studio project
 2) LogPost service API Gateway URL OR host IP should be configured as per your application framework. In this framework, this IP is setup in LogPostMessage.java file in LOGPOST_SERVICE_IP. You may like to read this from application preferences and set here
