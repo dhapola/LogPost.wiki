@@ -59,6 +59,29 @@ _Assuming you have docker engine installed_
 4) This project is using Zuul API Gateway and Eureka discovery service. These can be changed easily if using any other API Gateway or discovery service 
 
 
+If you plan to host this service as part of a container cluster, you can also make use of docker-compose.yaml file.
+```xml
+version: '3'
+
+services:
+  hyp-logpost:
+    image: deepeshd/logpost:latest
+    ports:
+    - "45610"
+    environment:
+      - server.port=0
+      - spring.application.name=logpost-ws
+      - eureka.client.service-url.defaultZone=http://<<discovery-container-link>>:45601/eureka/
+      - spring.devtools.restart.enabled=true
+      - security.basic.enabled=false
+      - service.message=Hello from LogPost Service
+      - logging.file.name=/Users/api-logs/logpost-ws.log
+    volumes:
+      - /Users/api-logs:/Users/api-logs
+    links:
+      - <<discovery-container-link>>
+      - <<api-gateway-link>>
+```
 [LogPost Overview](https://github.com/dhapola/LogPost/wiki/LogPost-Overview)
 
 [LogPost Service Setup](https://github.com/dhapola/LogPost/wiki/LogPost-Service-Setup)
