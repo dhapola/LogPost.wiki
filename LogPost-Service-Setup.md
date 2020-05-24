@@ -1,4 +1,4 @@
-Here are instructions to setup LogPost Service
+Here are instructions to setup LogPost SpringBoot Service
 
 1) Make changes in application.properties file as per your environment 
 
